@@ -96,15 +96,77 @@
     margin-bottom: 7px;
   }
 
+  .btn-fetch-orders {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #f59e0b, #ea580c);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+    margin-bottom: 10px;
+  }
+
+  .order-list-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 220px;
+    overflow-y: auto;
+    margin-bottom: 6px;
+  }
+
+  .order-item {
+    background: #111827;
+    border: 1px solid #374151;
+    border-radius: 12px;
+    padding: 11px 12px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .order-item:hover, .order-item:active {
+    border-color: #14b8a6;
+  }
+
+  .order-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #9ca3af;
+    margin-bottom: 4px;
+  }
+
+  .order-price {
+    color: #fb923c;
+    font-weight: 900;
+    font-size: 12px;
+  }
+
+  .order-route {
+    font-size: 13px;
+    font-weight: 800;
+    color: #f3f4f6;
+    margin-bottom: 3px;
+  }
+
+  .order-sub {
+    font-size: 11.5px;
+    color: #5eead4;
+  }
+
   .paste-area {
     width: 100%;
-    height: 76px;
+    height: 64px;
     background: #111827;
-    border: 1.5px dashed #14b8a6;
+    border: 1.5px dashed #4b5563;
     border-radius: 14px;
     padding: 10px 12px;
     color: #5eead4;
-    font-size: 14px;
+    font-size: 13.5px;
     resize: none;
     outline: none;
     margin-bottom: 8px;
@@ -112,14 +174,13 @@
 
   .paste-area::placeholder {
     color: #6b7280;
-    font-size: 12.5px;
+    font-size: 12px;
     line-height: 1.4;
   }
 
   .paste-btns {
     display: flex;
     gap: 8px;
-    margin-bottom: 4px;
   }
 
   .btn-parse {
@@ -128,8 +189,8 @@
     color: #ffffff;
     border: none;
     border-radius: 11px;
-    padding: 10px;
-    font-size: 13px;
+    padding: 9px;
+    font-size: 12.5px;
     font-weight: 800;
     cursor: pointer;
   }
@@ -140,7 +201,7 @@
     color: #d1d5db;
     border: 1px solid #4b5563;
     border-radius: 11px;
-    padding: 10px;
+    padding: 9px;
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
@@ -246,7 +307,6 @@
   .btn-board { background: #38bdf8; color: #0f172a; }
   .btn-done  { background: #34d399; color: #064e3b; }
 
-  /* 월별 정산 장부 카드 스타일 */
   .ledger-card {
     background: linear-gradient(145deg, #1e293b, #0f172a);
     border: 1.5px solid #14b8a6;
@@ -406,19 +466,24 @@
   <div class="header">
     <div class="badge">🚕 DRIVER MODE · 기사님 전용</div>
     <h1>에이원스 펫무브 운행 및 정산</h1>
-    <p>예약 자동입력 · 티맵 연결 · 단계별 알림 · 월별 매출정산</p>
+    <p>구글 시트 실시간 오더 불러오기 · 티맵 연결 · 월별 정산</p>
   </div>
 
-  <!-- 0. 예약 문자 원클릭 자동 입력 -->
   <div class="card">
-    <label class="label">📋 예약 문자 자동 채우기 (문자 전체 복사 후 붙여넣기)</label>
-    <textarea id="rawSmsInput" class="paste-area" placeholder="고객님이 보낸 예약 문자를 붙여넣으시면 연락처·출발지·도착지·운임이 아래에 자동 입력됩니다."></textarea>
+    <label class="label">📡 구글 시트 실시간 접수 오더 (클릭 시 자동 채우기)</label>
+    <button type="button" id="fetchOrdersBtn" class="btn-fetch-orders">🔄 최근 접수 오더 불러오기</button>
+    <div class="order-list-box" id="orderListBox"></div>
+  </div>
+
+  <div class="card">
+    <label class="label">📋 문자 내용 직접 붙여넣기 (전화·카톡 예약용)</label>
+    <textarea id="rawSmsInput" class="paste-area" placeholder="예약 문자를 붙여넣으면 연락처·출발지·도착지·운임이 자동 입력됩니다."></textarea>
     <div class="paste-btns">
-      <button type="button" id="parseBtn" class="btn-parse">✨ 자동 분리 입력하기</button>
-      <button type="button" id="clearAllBtn" class="btn-clear">초기화</button>
+      <button type="button" id="parseBtn" class="btn-parse">✨ 자동 분리 입력</button>
+      <button type="button" id="clearAllBtn" class="btn-clear">전체 초기화</button>
     </div>
   </div>
-  <!-- 1~4. 연락처 / 출발지·도착지 티맵 연결 / 시간 선택 -->
+
   <div class="card">
     <label class="label">1. 고객님 휴대폰 번호</label>
     <input type="tel" id="custPhone" class="input-box" placeholder="예: 010-1234-5678">
@@ -445,7 +510,6 @@
     </div>
   </div>
 
-  <!-- 5. 단계별 문자 발송 -->
   <div class="card">
     <label class="label">5. 운행 단계별 원클릭 문자 발송</label>
     <div class="action-list">
@@ -456,7 +520,6 @@
     </div>
   </div>
 
-  <!-- 6. 월별 매출 정산 장부 -->
   <div class="ledger-card">
     <div class="ledger-header">
       <span class="ledger-title">💰 월별 운행 매출 정산</span>
@@ -485,19 +548,68 @@
     <button type="button" id="exportCsvBtn" class="btn-excel">📊 선택 월 정산 내역 엑셀(CSV) 다운로드</button>
   </div>
 </div>
-
 <script>
   const SHOP_NAME = "에이원스 광주 펫무브 펫택시";
+  const GOOGLE_SHEET_URL = "여기에_발급받은_구글_웹앱_URL_붙여넣기";
   const STORAGE_KEY = "aones_petmove_ledger_v1";
   let selectedMin = "10";
 
-  // 오늘 날짜 기준 월별 정산기 초기 세팅
   const now = new Date();
   const currentMonthStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
   const monthPicker = document.getElementById('monthPicker');
   monthPicker.value = currentMonthStr;
 
-  // 예약 문자 자동 분석 및 입력 (연락처, 출발지, 도착지, 예상운임)
+  document.getElementById('fetchOrdersBtn').addEventListener('click', async function() {
+    if (!GOOGLE_SHEET_URL || !GOOGLE_SHEET_URL.startsWith("https://")) {
+      alert("코드 상단의 GOOGLE_SHEET_URL에 구글 웹 앱 주소를 먼저 입력해 주세요!");
+      return;
+    }
+
+    const btn = this;
+    const listBox = document.getElementById('orderListBox');
+    btn.innerText = "⏳ 오더 불러오는 중...";
+    btn.disabled = true;
+
+    try {
+      const response = await fetch(GOOGLE_SHEET_URL);
+      const orders = await response.json();
+      listBox.innerHTML = "";
+
+      if (!orders || orders.length === 0) {
+        listBox.innerHTML = `<div style="text-align:center; color:#9ca3af; font-size:12px; padding:10px;">접수된 예약 오더가 없습니다.</div>`;
+      } else {
+        orders.forEach(order => {
+          const item = document.createElement('div');
+          item.className = 'order-item';
+          item.innerHTML = `
+            <div class="order-top">
+              <span>🕒 ${order.time}</span>
+              <span class="order-price">${order.price}</span>
+            </div>
+            <div class="order-route">${order.start} → ${order.end}</div>
+            <div class="order-sub">📞 ${order.phone} | 🐶 ${order.pet}</div>
+          `;
+          item.addEventListener('click', () => {
+            if (order.phone && order.phone !== "미입력") document.getElementById('custPhone').value = order.phone;
+            if (order.start && order.start !== "미입력") document.getElementById('startDest').value = order.start;
+            if (order.end && order.end !== "미입력") document.getElementById('endDest').value = order.end;
+            if (order.price) {
+              const numPrice = String(order.price).replace(/[^0-9]/g, '');
+              if (numPrice) document.getElementById('fareInput').value = numPrice;
+            }
+            alert(`오더 정보가 입력칸에 자동으로 채워졌습니다!\n(${order.start} → ${order.end})`);
+          });
+          listBox.appendChild(item);
+        });
+      }
+    } catch (error) {
+      alert("오더를 불러오지 못했습니다. 구글 웹 앱 배포 권한('모든 사용자')을 확인해 주세요.");
+    } finally {
+      btn.innerText = "🔄 최근 접수 오더 불러오기";
+      btn.disabled = false;
+    }
+  });
+
   function parseReservationSms() {
     const rawText = document.getElementById('rawSmsInput').value;
     if (!rawText.trim()) return;
@@ -506,31 +618,18 @@
     if (phoneMatch) document.getElementById('custPhone').value = phoneMatch[0].trim();
 
     const startMatch = rawText.match(/출발지\s*[:：]\s*(.+)/);
-    if (startMatch && startMatch[1].trim() !== "미입력") {
-      document.getElementById('startDest').value = startMatch[1].trim();
-    }
+    if (startMatch && startMatch[1].trim() !== "미입력") document.getElementById('startDest').value = startMatch[1].trim();
 
     const endMatch = rawText.match(/도착지\s*[:：]\s*(.+)/);
-    if (endMatch && endMatch[1].trim() !== "미입력") {
-      document.getElementById('endDest').value = endMatch[1].trim();
-    }
+    if (endMatch && endMatch[1].trim() !== "미입력") document.getElementById('endDest').value = endMatch[1].trim();
 
     const priceMatch = rawText.match(/예상운임\s*[:：]\s*([0-9,]+)원/);
-    if (priceMatch) {
-      document.getElementById('fareInput').value = priceMatch[1].replace(/,/g, '');
-    }
+    if (priceMatch) document.getElementById('fareInput').value = priceMatch[1].replace(/,/g, '');
   }
 
   document.getElementById('rawSmsInput').addEventListener('input', parseReservationSms);
-  document.getElementById('parseBtn').addEventListener('click', () => {
-    if (!document.getElementById('rawSmsInput').value.trim()) {
-      alert("먼저 고객님께 받은 예약 문자 내용을 붙여넣어 주세요!");
-      return;
-    }
-    parseReservationSms();
-  });
+  document.getElementById('parseBtn').addEventListener('click', parseReservationSms);
 
-  // 초기화 버튼
   document.getElementById('clearAllBtn').addEventListener('click', function() {
     document.getElementById('rawSmsInput').value = "";
     document.getElementById('custPhone').value = "";
@@ -539,7 +638,6 @@
     document.getElementById('fareInput').value = "";
   });
 
-  // 티맵 실행 함수
   function launchTmap(inputId, labelName) {
     const address = document.getElementById(inputId).value.trim();
     if (!address) {
@@ -553,7 +651,6 @@
   document.getElementById('tmapStartBtn').addEventListener('click', () => launchTmap('startDest', '출발지'));
   document.getElementById('tmapEndBtn').addEventListener('click', () => launchTmap('endDest', '목적지'));
 
-  // 시간 선택
   const etaBtns = document.querySelectorAll('.eta-btn');
   etaBtns.forEach(btn => {
     btn.addEventListener('click', function() {
@@ -563,7 +660,6 @@
     });
   });
 
-  // 문자 발송
   function sendSms(type) {
     const phone = document.getElementById('custPhone').value.trim();
     const startPlace = document.getElementById('startDest').value.trim();
@@ -600,7 +696,6 @@
   document.getElementById('btnBoard').addEventListener('click', () => sendSms('board'));
   document.getElementById('btnDone').addEventListener('click', () => sendSms('done'));
 
-  // 월별 정산 데이터 불러오기 및 렌더링
   function getLedgerData() {
     try {
       return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
@@ -643,7 +738,6 @@
     document.getElementById('totalSales').innerText = `${totalAmount.toLocaleString()}원`;
   }
 
-  // 매출 기록 버튼
   document.getElementById('saveLedgerBtn').addEventListener('click', function() {
     const fareVal = parseInt(document.getElementById('fareInput').value, 10);
     if (isNaN(fareVal) || fareVal <= 0) {
@@ -671,7 +765,6 @@
     alert(`${fareVal.toLocaleString()}원이 [${monthPicker.value}] 정산 장부에 기록되었습니다!`);
   });
 
-  // 개별 기록 삭제
   window.deleteRecord = function(id) {
     if (!confirm("이 운행 매출 기록을 삭제할까요?")) return;
     const updated = getLedgerData().filter(item => item.id !== id);
@@ -681,7 +774,6 @@
 
   monthPicker.addEventListener('change', renderLedger);
 
-  // 엑셀(CSV) 다운로드
   document.getElementById('exportCsvBtn').addEventListener('click', function() {
     const selectedMonth = monthPicker.value;
     const filtered = getLedgerData().filter(item => item.date.startsWith(selectedMonth));
