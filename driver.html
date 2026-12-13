@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>에이원스 펫무브 · 기사님 전용 운행 알림</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #111827;
+    color: #f9fafb;
+    min-height: 100vh;
+    padding: 20px 16px 60px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #1f2937, #0f172a);
+    border: 1px solid #374151;
+    border-radius: 24px;
+    padding: 20px 18px;
+    margin-bottom: 16px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(20, 184, 166, 0.2);
+    color: #5eead4;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .header h1 {
+    font-size: 20px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 4px;
+  }
+
+  .header p {
+    font-size: 12.5px;
+    color: #9ca3af;
+  }
+
+  .card {
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 24px;
+    padding: 20px 16px;
+    margin-bottom: 14px;
+  }
+
+  .label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #d1d5db;
+    margin-bottom: 7px;
+  }
+
+  .input-box {
+    width: 100%;
+    background: #374151;
+    border: 1.5px solid #4b5563;
+    border-radius: 14px;
+    padding: 13px 14px;
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 14px;
+    outline: none;
+  }
+
+  .input-box:focus {
+    border-color: #14b8a6;
+  }
+
+  .input-box::placeholder {
+    color: #9ca3af;
+    font-size: 13.5px;
+  }
+
+  .eta-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .eta-btn {
+    background: #374151;
+    border: 1px solid #4b5563;
+    color: #e5e7eb;
+    padding: 11px 0;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .eta-btn.active {
+    background: #14b8a6;
+    border-color: #14b8a6;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.35);
+  }
+
+  .action-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .action-btn {
+    width: 100%;
+    padding: 17px 14px;
+    border: none;
+    border-radius: 16px;
+    font-size: 15.5px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-start { background: linear-gradient(90deg, #f97316, #fb923c); color: #ffffff; }
+  .btn-near  { background: #facc15; color: #1f2937; }
+  .btn-board { background: #38bdf8; color: #0f172a; }
+  .btn-done  { background: #34d399; color: #064e3b; }
+
+  .navi-tip {
+    background: rgba(55, 65, 81, 0.6);
+    border-radius: 16px;
+    padding: 14px;
+    font-size: 12px;
+    color: #d1d5db;
+    line-height: 1.55;
+  }
+
+  .navi-tip strong {
+    color: #5eead4;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="badge">🚕 DRIVER MODE · 기사님 전용</div>
+    <h1>에이원스 펫무브 운행 알림</h1>
+    <p>고객 연락처와 예정 시간 선택 후 버튼을 누르면 문자가 발송됩니다</p>
+  </div>
+
+  <div class="card">
+    <label class="label">1. 고객님 휴대폰 번호</label>
+    <input type="tel" id="custPhone" class="input-box" placeholder="예: 010-1234-5678">
+
+    <label class="label">2. 출발지 또는 목적지 (선택 입력)</label>
+    <input type="text" id="destText" class="input-box" placeholder="예: 수완 OO아파트 / 첨단 24시동물병원">
+
+    <label class="label">3. 도착 예정 시간 (몇 분 전)</label>
+    <div class="eta-grid">
+      <button type="button" class="eta-btn" data-min="5">5분</button>
+      <button type="button" class="eta-btn active" data-min="10">10분</button>
+      <button type="button" class="eta-btn" data-min="15">15분</button>
+      <button type="button" class="eta-btn" data-min="20">20분</button>
+      <button type="button" class="eta-btn" data-min="30">30분</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <label class="label">4. 운행 단계별 원클릭 문자 발송</label>
+    <div class="action-list">
+      <button type="button" class="action-btn btn-start" id="btnStart">🚗 픽업 출발 안내 (약 OO분 후 도착)</button>
+      <button type="button" class="action-btn btn-near" id="btnNear">📍 도착 임박 안내 (잠시 후 도착)</button>
+      <button type="button" class="action-btn btn-board" id="btnBoard">🐶 아이 탑승 완료 (목적지 출발)</button>
+      <button type="button" class="action-btn btn-done" id="btnDone">🏁 목적지 도착 및 인계 완료</button>
+    </div>
+  </div>
+
+  <div class="navi-tip">
+    <strong>💡 실시간 위치 공유 팁:</strong><br>
+    카카오내비·티맵에서 경로 안내 시작 후 <strong>[공유하기 → 도착시간 공유]</strong> 링크를 복사해 문자 하단에 붙여넣으시면 고객님이 실시간 이동 위치를 지도에서 바로 볼 수 있습니다.
+  </div>
+</div>
+
+<script>
+  const SHOP_NAME = "에이원스 광주 펫무브 펫택시";
+  let selectedMin = "10";
+
+  const etaBtns = document.querySelectorAll('.eta-btn');
+  etaBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+      etaBtns.forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      selectedMin = this.getAttribute('data-min');
+    });
+  });
+
+  function sendSms(type) {
+    const phone = document.getElementById('custPhone').value.trim();
+    const dest = document.getElementById('destText').value.trim();
+
+    if (!phone) {
+      alert("고객님 휴대폰 번호를 먼저 입력해 주세요!");
+      document.getElementById('custPhone').focus();
+      return;
+    }
+
+    const placeStr = dest ? `[${dest}]` : "고객님 계신 곳";
+    let msg = "";
+
+    if (type === 'start') {
+      msg = `[${SHOP_NAME}]\n안녕하세요! 펫택시 기사입니다.\n현재 ${placeStr} 방향으로 출발했습니다.\n약 ${selectedMin}분 후 도착 예정입니다. 안전하게 모시겠습니다 🐾`;
+    } else if (type === 'near') {
+      msg = `[${SHOP_NAME}]\n잠시 후 약 ${selectedMin}분 이내로 ${placeStr}에 도착합니다! 🚗\n아이와 함께 편안히 나와주시면 감사하겠습니다 🐾`;
+    } else if (type === 'board') {
+      const targetStr = dest ? `[${dest}]` : "목적지";
+      msg = `[${SHOP_NAME}]\n우리 아이가 전용 안전시트에 편안하게 탑승했습니다! 🐶\n${targetStr}까지 약 ${selectedMin}분 소요 예정이며, 안전하게 이동하겠습니다.`;
+    } else if (type === 'done') {
+      msg = `[${SHOP_NAME}]\n목적지에 안전하게 도착하여 인계를 완료했습니다! 🏁\n오늘도 에이원스 펫무브를 이용해 주셔서 진심으로 감사합니다 🐾`;
+    }
+
+    const cleanPhone = phone.replace(/[^0-9]/g, '');
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    const separator = isIOS ? '&' : '?';
+    window.location.href = `sms:${cleanPhone}${separator}body=${encodeURIComponent(msg)}`;
+  }
+
+  document.getElementById('btnStart').addEventListener('click', () => sendSms('start'));
+  document.getElementById('btnNear').addEventListener('click', () => sendSms('near'));
+  document.getElementById('btnBoard').addEventListener('click', () => sendSms('board'));
+  document.getElementById('btnDone').addEventListener('click', () => sendSms('done'));
+</script>
+
+</body>
+</html>
