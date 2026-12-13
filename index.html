@@ -869,6 +869,22 @@
   }
 
   document.getElementById('smsBtn').addEventListener('click', function() {
+    const start = document.getElementById('startAddr').value.trim() || "미입력";
+    const end = document.getElementById('endAddr').value.trim() || "미입력";
+    const km = kmInput.value || 5;
+    const pet = document.getElementById('petInfo').value.trim() || "미입력";
+    const phone = document.getElementById('custPhone').value.trim() || "미입력";
+    const price = document.getElementById('totalPrice').innerText;
+
+    if (GOOGLE_SHEET_URL && GOOGLE_SHEET_URL.startsWith("https://")) {
+      fetch(GOOGLE_SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ start, end, km, pet, phone, price })
+      }).catch(err => console.error(err));
+    }
+
     const msg = encodeURIComponent(getMessageText());
     const cleanPhone = DRIVER_PHONE.replace(/[^0-9]/g, '');
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
