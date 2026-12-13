@@ -800,6 +800,62 @@
     a.click();
     URL.revokeObjectURL(url);
   });
+  // 실시간 자동 감시 및 즉시 음성 알림 로직
+  let isAutoWatching = true;
+  let lastKnownOrderKey = null;
+
+  function speakAlert(text) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ko-KR";
+      utter.rate = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+  }
+
+  async function checkNewOrdersSilently() {
+    if (!isAutoWatching || !GOOGLE_SHEET_URL || !GOOGLE_SHEET_URL.startsWith("https://")) return;
+
+    try {
+      const response = await fetch(GOOGLE_SHEET_URL);
+      const orders = await response.json();
+      if (!orders || orders.length === 0) return;
+
+      const latest = orders[0];
+      const currentKey = `${latest.time}_${latest.phone}_${latest.start}`;
+
+      // 첫 로딩 시 기준값 저장, 이후 새 오더가 들어오면 즉시 음성 알림 + 목록 갱신
+      if (lastKnownOrderKey === null) {
+        lastKnownOrderKey = currentKey;
+      } else if (lastKnownOrderKey !== currentKey) {
+        lastKnownOrderKey = currentKey;
+        speakAlert("에이원스 펫무브! 새로운 펫택시 예약이 접수되었습니다.");
+        document.getElementById('fetchOrdersBtn').click();
+      }
+    } catch (e) {
+      // 네트워크 일시 오류 무시
+    }
+  }
+
+  // 자동 감시 ON/OFF 토글 버튼 (처음 한 번 터치하면 모바일 브라우저 음성 잠금도 함께 해제됨)
+  document.getElementById('autoWatchBtn').addEventListener('click', function() {
+    isAutoWatching = !isAutoWatching;
+    if (isAutoWatching) {
+      this.style.background = "#0f766e";
+      this.style.borderColor = "#14b8a6";
+      this.innerText = "🔔 실시간 오더 자동 감시 및 음성알림 : ON (10초 간격)";
+      speakAlert("실시간 예약 음성 알림이 켜졌습니다.");
+    } else {
+      this.style.background = "#374151";
+      this.style.borderColor = "#4b5563";
+      this.innerText = "🔕 실시간 오더 자동 감시 : OFF (터치하여 켜기)";
+    }
+  });
+
+  // 페이지 열리면 즉시 1회 확인 후 10초마다 자동 감시 실행
+  checkNewOrdersSilently();
+  setInterval(checkNewOrdersSilently, 10000);
 
   renderLedger();
 </script>
