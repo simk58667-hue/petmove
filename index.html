@@ -224,7 +224,6 @@
     width: 24px;
     height: 24px;
   }
-
   .preset-group-title {
     font-size: 11.5px;
     color: #6b7280;
@@ -471,24 +470,23 @@
     padding: 12px 16px;
     font-size: 13px;
     font-weight: 900;
-cursor: pointer;
-white-space: nowrap;
-}
-@media (max-width: 375px) {
-.header h1 { font-size: 19px; }
-.contact-bar { font-size: 12px; padding: 10px 12px; }
-.contact-bar a { font-size: 14px; }
-.section-title { font-size: 13.5px; }
-.km-chip { font-size: 11.5px; padding: 7px 10px; }
-.total-price { font-size: 30px; }
-.submit-btn { font-size: 14px; padding: 15px; }
-.sticky-price-val { font-size: 18px; }
-.btn-kakao-chat, .btn-sticky-sms { padding: 11px 12px; font-size: 12px; }
-}
- ### [2단] 화면 본문(`<body>` ~ 하단 고정 바) 끝까지
-위 **[1단]** 바로 아래 줄에 이어서 붙여넣으세요. *(※ `kmSlider`와 `kmInput` 모두 최대 `300km`로 설정되었습니다.)*
+    cursor: pointer;
+    white-space: nowrap;
+  }
 
-```html
+  @media (max-width: 375px) {
+    .header h1 { font-size: 19px; }
+    .contact-bar { font-size: 12px; padding: 10px 12px; }
+    .contact-bar a { font-size: 14px; }
+    .section-title { font-size: 13.5px; }
+    .km-chip { font-size: 11.5px; padding: 7px 10px; }
+    .total-price { font-size: 30px; }
+    .submit-btn { font-size: 14px; padding: 15px; }
+    .sticky-price-val { font-size: 18px; }
+    .btn-kakao-chat, .btn-sticky-sms { padding: 11px 12px; font-size: 12px; }
+  }
+</style>
+</head>
 <body>
 
 <div class="container">
@@ -538,8 +536,8 @@ white-space: nowrap;
     </div>
 
     <div class="map-links">
-      <a href="https://map.kakao.com/" target="_blank" class="map-btn btn-kakao">🗺️ 카카오맵 거리확인</a>
-      <a href="https://map.naver.com/p/" target="_blank" class="map-btn btn-naver">🧭 네이버지도 거리확인</a>
+      <a href="https://kakao.com" target="_blank" class="map-btn btn-kakao">🗺️ 카카오맵 거리확인</a>
+      <a href="https://naver.com" target="_blank" class="map-btn btn-naver">🧭 네이버지도 거리확인</a>
     </div>
 
     <div class="distance-box">
@@ -640,15 +638,15 @@ white-space: nowrap;
       <span class="sticky-price-val" id="stickyTotalPrice">14,400원</span>
     </div>
     <div class="sticky-btns">
-      <a href="https://open.kakao.com/" target="_blank" id="kakaoLink" class="btn-kakao-chat">💬 카톡문의</a>
+      <a href="https://kakao.com" target="_blank" id="kakaoLink" class="btn-kakao-chat">💬 카톡문의</a>
       <button type="button" class="btn-sticky-sms" id="stickySmsBtn">📩 예약신청</button>
     </div>
   </div>
 </div>
- <script>
+<script>
   const SHOP_NAME = "에이원스 광주 펫무브 펫택시"; 
   const DRIVER_PHONE = "010-8415-8563";    
-  const KAKAO_CHAT_URL = "https://kakao.com";
+  const KAKAO_CHAT_URL = "https://open.kakao.com/";
   const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbyiH-GhqOhBlFZBKOevQ85UoQ-lYuUk0lhtIeJtTnux4r39NHpgRbo-O57ue9QqiVdxzQ/exec";
 
   const BASE_KM = 3;
@@ -756,8 +754,7 @@ white-space: nowrap;
       calculateFare();
     });
   });
-
-  function getMessageText() {
+   function getMessageText() {
     const km = kmInput.value || 5;
     const price = document.getElementById('totalPrice').innerText;
     const detail = document.getElementById('calcDetail').innerText;
