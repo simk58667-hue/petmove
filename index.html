@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>에이원스 펫무브 펫택시 실시간 요금 계산기</title>
- <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23ff8a65'/><text x='50' y='68' font-size='56' text-anchor='middle'>🐾</text></svg>">
-<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23ff8a65'/><text x='50' y='68' font-size='56' text-anchor='middle'>🐾</text></svg>">
-
+<title>에이원스 펫무브 · 기사님 전용 운행 및 정산</title>
+<link rel="icon" type="image/png" href="./driver-icon.png">
+<link rel="apple-touch-icon" href="./driver-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
   * {
     box-sizing: border-box;
@@ -17,14 +17,10 @@
   }
 
   body {
-    background-color: #fdfbf7;
-    background-image: 
-      radial-gradient(circle at 10% 10%, rgba(253, 186, 116, 0.28) 0%, transparent 45%),
-      radial-gradient(circle at 90% 25%, rgba(45, 212, 191, 0.22) 0%, transparent 45%),
-      radial-gradient(circle at 50% 85%, rgba(167, 139, 250, 0.18) 0%, transparent 50%);
-    color: #2d2a26;
+    background-color: #111827;
+    color: #f9fafb;
     min-height: 100vh;
-    padding: 16px 14px calc(110px + env(safe-area-inset-bottom));
+    padding: 16px 16px 70px;
     display: flex;
     justify-content: center;
   }
@@ -34,519 +30,246 @@
     max-width: 440px;
   }
 
-  .header {
-    text-align: center;
-    margin-bottom: 16px;
-    padding: 24px 16px 20px;
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(12px);
-    border: 1.5px solid rgba(251, 146, 60, 0.35);
-    border-radius: 28px;
-    box-shadow: 0 12px 30px rgba(251, 146, 60, 0.12);
-    position: relative;
-    overflow: hidden;
+  .top-nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    background: linear-gradient(90deg, #0f766e, #14b8a6);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 12px 14px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.25);
   }
 
-  .header::before {
-    content: "🐾";
-    position: absolute;
-    top: -8px;
-    right: 14px;
-    font-size: 46px;
-    opacity: 0.12;
-    transform: rotate(15deg);
+  .header {
+    background: linear-gradient(135deg, #1f2937, #0f172a);
+    border: 1px solid #374151;
+    border-radius: 24px;
+    padding: 18px 16px;
+    margin-bottom: 14px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
   }
 
   .badge {
     display: inline-block;
-    background: linear-gradient(90deg, #ff8a65, #26a69a);
-    color: #ffffff;
+    background: rgba(20, 184, 166, 0.2);
+    color: #5eead4;
     font-size: 11px;
-    font-weight: bold;
-    padding: 5px 14px;
+    font-weight: 800;
+    padding: 4px 12px;
     border-radius: 999px;
-    margin-bottom: 10px;
-    letter-spacing: -0.2px;
-  }
-
-  .header h1 {
-    font-size: 22px;
-    font-weight: 900;
-    color: #1f2937;
     margin-bottom: 6px;
   }
 
-  .header p {
-    font-size: 12.5px;
-    color: #6b7280;
-    line-height: 1.5;
-  }
-
-  .contact-bar {
-    margin-top: 14px;
-    padding: 11px 16px;
-    background: linear-gradient(135deg, #fff7ed, #f0fdfa);
-    border: 1px solid rgba(45, 212, 191, 0.4);
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 13px;
-    font-weight: bold;
-    color: #374151;
-  }
-
-  .contact-bar a {
-    color: #0d9488;
+  .header h1 {
+    font-size: 19.5px;
     font-weight: 900;
-    font-size: 15px;
-    text-decoration: none;
-  }
-
-  .card {
-    background: rgba(255, 255, 255, 0.88);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    border-radius: 24px;
-    padding: 18px 16px;
-    margin-bottom: 14px;
-    box-shadow: 0 8px 24px rgba(148, 163, 184, 0.12);
-  }
-
-  .section-title {
-    font-size: 14.5px;
-    font-weight: 800;
-    color: #1f2937;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-  }
-
-  .section-title span.tag {
-    font-size: 11px;
-    color: #0f766e;
-    background: #ccfbf1;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-weight: bold;
-    white-space: nowrap;
-  }
-
-  .rate-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12.5px;
-    color: #4b5563;
-  }
-
-  .rate-table td {
-    padding: 8px 4px;
-    border-bottom: 1px dashed #e5e7eb;
-  }
-
-  .rate-table tr:last-child td {
-    border-bottom: none;
-  }
-
-  .rate-table td:last-child {
-    text-align: right;
-    font-weight: 800;
-    color: #ea580c;
-  }
-
-  .map-links {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-
-  .map-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 11px 6px;
-    border-radius: 14px;
-    font-size: 12px;
-    font-weight: 800;
-    text-decoration: none;
-    text-align: center;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-  }
-
-  .btn-kakao { background: #fee500; color: #3c1e1e; }
-  .btn-naver { background: #03c75a; color: #ffffff; }
-
-  .distance-box {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: linear-gradient(135deg, #fffaf5, #f4fbfa);
-    border: 1.5px solid #fed7aa;
-    border-radius: 18px;
-    padding: 12px 16px;
-    margin-bottom: 12px;
-  }
-
-  .distance-input-wrap {
-    display: flex;
-    align-items: baseline;
-    gap: 4px;
-  }
-
-  input[type="number"] {
-    width: 85px;
-    background: transparent;
-    border: none;
-    color: #ea580c;
-    font-size: 28px;
-    font-weight: 900;
-    text-align: right;
-    outline: none;
-  }
-
-  .unit {
-    font-size: 15px;
-    font-weight: 800;
-    color: #9ca3af;
-  }
-
-  input[type="range"] {
-    width: 100%;
-    accent-color: #14b8a6;
-    height: 10px;
-    margin: 6px 0;
-    cursor: pointer;
-  }
-
-  input[type="range"]::-webkit-slider-thumb {
-    width: 24px;
-    height: 24px;
-  }
-
-  .preset-group-title {
-    font-size: 11.5px;
-    color: #6b7280;
-    margin-top: 15px;
-    margin-bottom: 7px;
-    font-weight: 800;
-  }
-
-  .quick-km {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-
-  .km-chip {
-    background: #f3f4f6;
-    border: 1px solid #e5e7eb;
-    color: #374151;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 8px 12px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .km-chip:hover {
-    background: #ffedd5;
-    border-color: #fdba74;
-  }
-
-  .km-chip.active {
-    background: linear-gradient(135deg, #fb923c, #14b8a6);
     color: #ffffff;
-    border-color: transparent;
-    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.25);
-  }
-
-  .option-list {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-
-  .option-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px;
-    background: #f9fafb;
-    border: 1.5px solid #e5e7eb;
-    border-radius: 18px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-
-  .option-item.active {
-    background: linear-gradient(135deg, #fff7ed, #f0fdfa);
-    border-color: #14b8a6;
-    box-shadow: 0 6px 16px rgba(20, 184, 166, 0.14);
-  }
-
-  .opt-info strong {
-    display: block;
-    font-size: 13.5px;
-    color: #1f2937;
-    margin-bottom: 3px;
-  }
-
-  .opt-info span {
-    font-size: 11.5px;
-    color: #6b7280;
-    line-height: 1.35;
-    display: block;
-  }
-
-  .opt-price {
-    font-size: 13.5px;
-    font-weight: 900;
-    color: #0d9488;
-    white-space: nowrap;
-    margin-left: 8px;
-  }
-
-  .route-inputs {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-
-  .text-input {
-    width: 100%;
-    background: #f9fafb;
-    border: 1.5px solid #e5e7eb;
-    border-radius: 14px;
-    padding: 11px 14px;
-    color: #1f2937;
-    font-size: 16px;
-    outline: none;
-    transition: border-color 0.2s;
-  }
-
-  .text-input::placeholder {
-    font-size: 13.5px;
-    color: #9ca3af;
-  }
-
-  .text-input:focus {
-    border-color: #14b8a6;
-    background: #ffffff;
-  }
-
-  .result-card {
-    background: linear-gradient(145deg, #ffffff, #f0fdfa);
-    border: 2px solid #2dd4bf;
-    border-radius: 26px;
-    padding: 20px 18px;
-    margin-top: 10px;
-    box-shadow: 0 14px 32px rgba(45, 212, 191, 0.18);
-  }
-
-  .result-header {
-    font-size: 12px;
-    font-weight: bold;
-    color: #6b7280;
     margin-bottom: 4px;
   }
 
-  .calc-detail {
+  .header p {
+    font-size: 12px;
+    color: #9ca3af;
+  }
+
+  .card {
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 24px;
+    padding: 18px 16px;
+    margin-bottom: 14px;
+  }
+
+  .label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #d1d5db;
+    margin-bottom: 7px;
+  }
+
+  .btn-fetch-orders {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #f59e0b, #ea580c);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);
+    margin-bottom: 10px;
+  }
+
+  .order-list-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 220px;
+    overflow-y: auto;
+    margin-bottom: 6px;
+  }
+
+  .order-item {
+    background: #111827;
+    border: 1px solid #374151;
+    border-radius: 12px;
+    padding: 11px 12px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .order-item:hover, .order-item:active {
+    border-color: #14b8a6;
+  }
+
+  .order-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #9ca3af;
+    margin-bottom: 4px;
+  }
+
+  .order-price {
+    color: #fb923c;
+    font-weight: 900;
+    font-size: 12px;
+  }
+
+  .order-route {
+    font-size: 13px;
+    font-weight: 800;
+    color: #f3f4f6;
+    margin-bottom: 3px;
+  }
+
+  .order-sub {
+    font-size: 11.5px;
+    color: #5eead4;
+  }
+
+  .paste-area {
+    width: 100%;
+    height: 64px;
+    background: #111827;
+    border: 1.5px dashed #4b5563;
+    border-radius: 14px;
+    padding: 10px 12px;
+    color: #5eead4;
+    font-size: 13.5px;
+    resize: none;
+    outline: none;
+    margin-bottom: 8px;
+  }
+
+  .paste-area::placeholder {
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .paste-btns {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-parse {
+    flex: 2;
+    background: #0d9488;
+    color: #ffffff;
+    border: none;
+    border-radius: 11px;
+    padding: 9px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .btn-clear {
+    flex: 1;
+    background: #374151;
+    color: #d1d5db;
+    border: 1px solid #4b5563;
+    border-radius: 11px;
+    padding: 9px;
     font-size: 12.5px;
     font-weight: 700;
-    color: #0d9488;
-    margin-bottom: 10px;
-    line-height: 1.45;
-  }
-
-  .total-price {
-    font-size: 34px;
-    font-weight: 900;
-    color: #ea580c;
-    margin-bottom: 16px;
-    letter-spacing: -0.5px;
-  }
-
-  .btn-group {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-
-  .submit-btn {
-    width: 100%;
-    padding: 16px;
-    border: none;
-    border-radius: 16px;
-    background: linear-gradient(90deg, #f97316, #14b8a6);
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 8px 20px rgba(249, 115, 22, 0.25);
-  }
-
-  .copy-btn {
-    width: 100%;
-    padding: 13px;
-    border: 1.5px solid #14b8a6;
-    border-radius: 16px;
-    background: #ffffff;
-    color: #0f766e;
-    font-size: 13.5px;
-    font-weight: 800;
     cursor: pointer;
   }
-
-  .sticky-bottom-bar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(12px);
-    border-top: 1.5px solid #e5e7eb;
-    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
-    z-index: 999;
-    display: flex;
-    justify-content: center;
-  }
-
-  .sticky-inner {
-    width: 100%;
-    max-width: 440px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .sticky-price-box {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .sticky-price-label {
-    font-size: 11px;
-    color: #6b7280;
-    font-weight: 700;
-  }
-
-  .sticky-price-val {
-    font-size: 20px;
-    font-weight: 900;
-    color: #ea580c;
-    letter-spacing: -0.5px;
-  }
-
-  .sticky-btns {
-    display: flex;
-    gap: 7px;
-  }
-
-  .btn-kakao-chat {
-    background: #fee500;
-    color: #3c1e1e;
-    border: none;
-    border-radius: 14px;
-    padding: 12px 14px;
-    font-size: 13px;
-    font-weight: 900;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    white-space: nowrap;
-  }
-
-  .btn-sticky-sms {
-    background: linear-gradient(90deg, #f97316, #14b8a6);
-    color: #ffffff;
-    border: none;
-    border-radius: 14px;
-    padding: 12px 16px;
-    font-size: 13px;
-    font-weight: 900;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-
-  @media (max-width: 375px) {
-    .header h1 { font-size: 19px; }
-    .contact-bar { font-size: 12px; padding: 10px 12px; }
-    .contact-bar a { font-size: 14px; }
-    .section-title { font-size: 13.5px; }
-    .km-chip { font-size: 11.5px; padding: 7px 10px; }
-    .total-price { font-size: 30px; }
-    .submit-btn { font-size: 14px; padding: 15px; }
-    .sticky-price-val { font-size: 18px; }
-    .btn-kakao-chat, .btn-sticky-sms { padding: 11px 12px; font-size: 12px;
-  }
-  /* 기사님 전용 운행 알림 패널 */
-  .driver-panel {
-    margin-top: 24px;
-    background: #1f2937;
-    color: #f9fafb;
-    border-radius: 22px;
-    padding: 18px 16px;
-    box-shadow: 0 10px 25px rgba(31, 41, 55, 0.2);
-  }
-
-  .driver-title {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: #5eead4;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .driver-title span {
-    font-size: 10.5px;
-    background: rgba(94, 234, 212, 0.15);
-    padding: 3px 8px;
-    border-radius: 999px;
-  }
-
-  .driver-input {
+  .input-box {
     width: 100%;
     background: #374151;
-    border: 1px solid #4b5563;
-    border-radius: 12px;
-    padding: 11px 13px;
+    border: 1.5px solid #4b5563;
+    border-radius: 14px;
+    padding: 12px 13px;
     color: #ffffff;
     font-size: 16px;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
     outline: none;
   }
 
-  .driver-input::placeholder {
+  .input-box:focus {
+    border-color: #14b8a6;
+  }
+
+  .input-box::placeholder {
     color: #9ca3af;
     font-size: 13px;
   }
 
-  .eta-chips {
+  .route-row {
     display: flex;
-    gap: 6px;
+    gap: 8px;
     margin-bottom: 12px;
-    flex-wrap: wrap;
+    align-items: stretch;
+  }
+
+  .route-row .input-box {
+    margin-bottom: 0;
+    flex: 1;
+  }
+
+  .tmap-mini-btn {
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+  }
+
+  .eta-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-top: 4px;
   }
 
   .eta-btn {
-    flex: 1;
-    min-width: 52px;
     background: #374151;
     border: 1px solid #4b5563;
     color: #e5e7eb;
-    padding: 8px 4px;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 700;
+    padding: 11px 0;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
     cursor: pointer;
     text-align: center;
   }
@@ -555,413 +278,537 @@
     background: #14b8a6;
     border-color: #14b8a6;
     color: #ffffff;
+    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.35);
   }
 
-  .driver-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  .action-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .action-btn {
+    width: 100%;
+    padding: 15px 14px;
+    border: none;
+    border-radius: 16px;
+    font-size: 14.5px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 8px;
   }
 
-  .d-btn {
-    padding: 12px 8px;
-    border: none;
-    border-radius: 12px;
-    font-size: 12.5px;
+  .btn-start { background: linear-gradient(90deg, #f97316, #fb923c); color: #ffffff; }
+  .btn-near  { background: #facc15; color: #1f2937; }
+  .btn-board { background: #38bdf8; color: #0f172a; }
+  .btn-done  { background: #34d399; color: #064e3b; }
+
+  .ledger-card {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border: 1.5px solid #14b8a6;
+    border-radius: 24px;
+    padding: 18px 16px;
+    margin-bottom: 14px;
+  }
+
+  .ledger-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .ledger-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: #5eead4;
+  }
+
+  .month-picker {
+    background: #374151;
+    color: #ffffff;
+    border: 1px solid #4b5563;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 13px;
     font-weight: 800;
+    outline: none;
+  }
+
+  .fare-save-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .fare-save-row .input-box {
+    margin-bottom: 0;
+    flex: 1;
+    font-weight: 900;
+    color: #fb923c;
+  }
+
+  .btn-save-ledger {
+    background: linear-gradient(90deg, #f97316, #14b8a6);
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    padding: 0 16px;
+    font-size: 13.5px;
+    font-weight: 900;
     cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .summary-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #111827;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
     text-align: center;
   }
 
-  .d-btn-start { background: #fb923c; color: #ffffff; }
-  .d-btn-board { background: #38bdf8; color: #0f172a; }
-  .d-btn-arrive { background: #34d399; color: #064e3b; grid-column: span 2; }
-   
+  .sum-item span {
+    display: block;
+    font-size: 11px;
+    color: #9ca3af;
+    margin-bottom: 4px;
+  }
+
+  .sum-item strong {
+    font-size: 18px;
+    font-weight: 900;
+    color: #ffffff;
+  }
+
+  .sum-item strong.highlight {
+    color: #fb923c;
+  }
+
+  .ledger-list {
+    max-height: 220px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+
+  .ledger-item {
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+
+  .ledger-info strong {
+    display: block;
+    color: #f3f4f6;
+    margin-bottom: 2px;
+  }
+
+  .ledger-info span {
+    color: #9ca3af;
+    font-size: 11px;
+  }
+
+  .ledger-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ledger-price {
+    font-weight: 900;
+    color: #5eead4;
+    font-size: 13px;
+  }
+
+  .del-btn {
+    background: #374151;
+    color: #f87171;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 7px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .btn-excel {
+    width: 100%;
+    background: #374151;
+    color: #e5e7eb;
+    border: 1px solid #4b5563;
+    border-radius: 12px;
+    padding: 11px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
 </style>
 </head>
 <body>
 
 <div class="container">
+  <a href="./index.html" class="top-nav-btn">🐾 고객용 실시간 요금 계산기로 이동 →</a>
+
   <div class="header">
-    <div class="badge">🐾 사전 확정 정액제 · 안심 펫무브 케어</div>
-    <h1 id="shopTitle">에이원스 광주 펫무브 펫택시</h1>
-    <p>아이와 보호자 모두 편안한 미래형 펫 모빌리티<br>거리와 옵션을 선택하면 예상 요금이 바로 계산됩니다</p>
-    <div class="contact-bar">
-      <span>🐶 예약·상담 직통번호</span>
-      <a href="tel:01084158563" id="phoneDisplay">010-8415-8563</a>
+    <div class="badge">🚕 DRIVER MODE · 기사님 전용</div>
+    <h1>에이원스 펫무브 운행 및 정산</h1>
+    <p>구글 시트 실시간 오더 불러오기 · 티맵 연결 · 월별 정산</p>
+  </div>
+
+  <div class="card">
+    <label class="label">📡 구글 시트 실시간 접수 오더 (클릭 시 자동 채우기)</label>
+    <button type="button" id="fetchOrdersBtn" class="btn-fetch-orders">🔄 최근 접수 오더 불러오기</button>
+    <div class="order-list-box" id="orderListBox"></div>
+  </div>
+
+  <div class="card">
+    <label class="label">📋 문자 내용 직접 붙여넣기 (전화·카톡 예약용)</label>
+    <textarea id="rawSmsInput" class="paste-area" placeholder="예약 문자를 붙여넣으면 연락처·출발지·도착지·운임이 자동 입력됩니다."></textarea>
+    <div class="paste-btns">
+      <button type="button" id="parseBtn" class="btn-parse">✨ 자동 분리 입력</button>
+      <button type="button" id="clearAllBtn" class="btn-clear">전체 초기화</button>
     </div>
   </div>
 
   <div class="card">
-    <div class="section-title">
-      <span>🐾 에이원스 펫택시 요금체계</span>
-      <span class="tag">미터기 없는 정액제</span>
+    <label class="label">1. 고객님 휴대폰 번호</label>
+    <input type="tel" id="custPhone" class="input-box" placeholder="예: 010-1234-5678">
+
+    <label class="label">2. 출발지 (고객 픽업 위치)</label>
+    <div class="route-row">
+      <input type="text" id="startDest" class="input-box" placeholder="예: 수완지구 OO아파트">
+      <button type="button" id="tmapStartBtn" class="tmap-mini-btn">🔵 티맵</button>
     </div>
-    <table class="rate-table">
-      <tr>
-        <td>기본 요금 (3km 이내)</td>
-        <td>12,000원</td>
-      </tr>
-      <tr>
-        <td>거리 추가 요금 (3km 초과 시)</td>
-        <td>1km당 1,200원</td>
-      </tr>
-      <tr>
-        <td>보호자 미동승 (단독 픽업·드롭)</td>
-        <td>+3,000원</td>
-      </tr>
-      <tr>
-        <td>중·대형견 (15kg 이상) / 다둥이</td>
-        <td>+3,000원</td>
-      </tr>
-      <tr>
-        <td>야간·심야 할증 (20:00 ~ 24:00)</td>
-        <td>총 운임의 +30%</td>
-      </tr>
-    </table>
+
+    <label class="label">3. 목적지 (최종 도착 위치)</label>
+    <div class="route-row">
+      <input type="text" id="endDest" class="input-box" placeholder="예: 첨단 24시동물병원">
+      <button type="button" id="tmapEndBtn" class="tmap-mini-btn">🔵 티맵</button>
+    </div>
+
+    <label class="label">4. 도착 예정 시간 (몇 분 전)</label>
+    <div class="eta-grid">
+      <button type="button" class="eta-btn" data-min="5">5분</button>
+      <button type="button" class="eta-btn active" data-min="10">10분</button>
+      <button type="button" class="eta-btn" data-min="15">15분</button>
+      <button type="button" class="eta-btn" data-min="20">20분</button>
+      <button type="button" class="eta-btn" data-min="30">30분</button>
+    </div>
   </div>
 
-  <!-- 1단: 거리 입력 -->
   <div class="card">
-    <div class="section-title">
-      <span>1. 예상 이동 거리(km) 입력</span>
-      <span class="tag">클릭 시 자동계산</span>
-    </div>
-
-    <div class="map-links">
-      <a href="https://kakao.com" target="_blank" class="map-btn btn-kakao">🗺️ 카카오맵 거리확인</a>
-      <a href="https://naver.com" target="_blank" class="map-btn btn-naver">🧭 네이버지도 거리확인</a>
-    </div>
-
-    <div class="distance-box">
-      <span style="font-size:14px; font-weight:800; color:#4b5563;">총 주행거리</span>
-      <div class="distance-input-wrap">
-        <input type="number" id="kmInput" value="5" min="1" max="500" step="0.5">
-        <span class="unit">km</span>
-      </div>
-    </div>
-
-    <input type="range" id="kmSlider" min="1" max="100" value="5" step="1">
-
-    <div class="preset-group-title">📍 주요 생활권 구간 (클릭 시 자동 반영)</div>
-    <div class="quick-km">
-      <button type="button" class="km-chip" data-km="3" data-route="수완지구 내 기본이동">기본 3km</button>
-      <button type="button" class="km-chip" data-km="5" data-route="수완지구 ↔ 첨단지구">수완↔첨단 5km</button>
-    </div>
-
-    <div class="preset-group-title">🌿 반려견 핫플레이스 (수완 출발 기준)</div>
-    <div class="quick-km">
-      <button type="button" class="km-chip" data-km="5" data-route="수완지구 ↔ 첨단지구">수완↔첨단 5km</button>
-      <button type="button" class="km-chip" data-km="12" data-route="광산구 ↔ 상무지구">광산↔상무 12km</button>
-      <button type="button" class="km-chip" data-km="25" data-route="광주 ↔ 나주혁신도시">광주↔나주 25km</button>
-      <button type="button" class="km-chip" data-km="75" data-route="광주 ↔ 순천">광주↔순천 75km</button>
-    </div>
-
-    <div class="preset-group-title">🏥 자주 가는 동물병원 (수완 출발 기준)</div>
-    <div class="quick-km">
-      <button type="button" class="km-chip" data-km="4" data-route="수완지구 → 첨단 24시동물병원">첨단 24시병원 (약 4km)</button>
-      <button type="button" class="km-chip" data-km="9" data-route="수완지구 → 상무 24시동물메디컬">상무 24시병원 (약 9km)</button>
-      <button type="button" class="km-chip" data-km="14" data-route="수완지구 → 전남대 동물병원">전남대 동물병원 (약 14km)</button>
-      <button type="button" class="km-chip" data-km="15" data-route="수완지구 → 봉선·남구 대형병원">봉선동 동물병원 (약 15km)</button>
+    <label class="label">5. 운행 단계별 원클릭 문자 발송</label>
+    <div class="action-list">
+      <button type="button" class="action-btn btn-start" id="btnStart">🚗 픽업 출발 안내 (출발지로 이동)</button>
+      <button type="button" class="action-btn btn-near" id="btnNear">📍 도착 임박 안내 (잠시 후 도착)</button>
+      <button type="button" class="action-btn btn-board" id="btnBoard">🐶 아이 탑승 완료 (목적지로 출발)</button>
+      <button type="button" class="action-btn btn-done" id="btnDone">🏁 목적지 도착 및 인계 완료</button>
     </div>
   </div>
 
-  <!-- 2단: 맞춤 케어 옵션 -->
-  <div class="card">
-    <div class="section-title">
-      <span>2. 맞춤 케어 옵션 선택</span>
-      <span class="tag">중복 선택 가능</span>
+  <div class="ledger-card">
+    <div class="ledger-header">
+      <span class="ledger-title">💰 월별 운행 매출 정산</span>
+      <input type="month" id="monthPicker" class="month-picker">
     </div>
 
-    <div class="option-list">
-      <div class="option-item" id="opt1">
-        <div class="opt-info">
-          <strong>🐶 보호자 미동승 (단독 픽업·드롭)</strong>
-          <span>유치원·미용실 등 아이만 안전 픽업 & 안심 사진 전송</span>
-        </div>
-        <div class="opt-price">+3,000원</div>
-      </div>
+    <label class="label">이번 운행 정산 금액 (원)</label>
+    <div class="fare-save-row">
+      <input type="number" id="fareInput" class="input-box" placeholder="예: 14400">
+      <button type="button" id="saveLedgerBtn" class="btn-save-ledger">➕ 매출 기록</button>
+    </div>
 
-      <div class="option-item" id="opt2">
-        <div class="opt-info">
-          <strong>🐕 중·대형견(15kg 이상) 또는 다둥이</strong>
-          <span>넓은 SUV 공간 세팅 및 전용 플라즈마·살균 소독</span>
-        </div>
-        <div class="opt-price">+3,000원</div>
+    <div class="summary-box">
+      <div class="sum-item">
+        <span>선택 월 총 운행</span>
+        <strong id="totalCount">0건</strong>
       </div>
-
-      <div class="option-item" id="optNight">
-        <div class="opt-info">
-          <strong>🌙 야간·심야시간 운행 (20:00 ~ 24:00)</strong>
-          <span>24시 응급 동물병원 및 야간 안전 이동 할증 (30%)</span>
-        </div>
-        <div class="opt-price">+30%</div>
+      <div class="sum-item">
+        <span>선택 월 총 매출</span>
+        <strong id="totalSales" class="highlight">0원</strong>
       </div>
     </div>
-  </div>
 
-  <!-- 3단: 예약 정보 입력 -->
-  <div class="card">
-    <div class="section-title">
-      <span>3. 예약 정보 입력</span>
-      <span class="tag">문자 전송 시 자동완성</span>
-    </div>
-    <div class="route-inputs">
-      <input type="text" id="startAddr" class="text-input" placeholder="출발지 (예: 수완지구 OO아파트)">
-      <input type="text" id="endAddr" class="text-input" placeholder="도착지 (예: 첨단 OO동물병원)">
-      <input type="text" id="petInfo" class="text-input" placeholder="견종·무게 / 희망일시 (예: 푸들 4kg / 내일 오전 10시)">
-      <input type="tel" id="custPhone" class="text-input" placeholder="고객님 연락처 (예: 010-1234-5678)">
-    </div>
-  </div>
-  
-  <div class="result-card">
-    <div class="result-header">🐾 예상 총 운임 (통행료 별도)</div>
-    <div class="calc-detail" id="calcDetail">기본 3km(12,000원) + 추가 2km(2,400원)</div>
-    <div class="total-price" id="totalPrice">14,400원</div>
-    <div class="btn-group">
-      <button type="button" class="submit-btn" id="smsBtn">📩 예약신청 전송하기 (원클릭 문자 발송)</button>
-      <button type="button" class="copy-btn" id="copyBtn">📋 견적 내용 복사하기 (카톡·메모용)</button>
-    </div>
+    <div class="ledger-list" id="ledgerList"></div>
+
+    <button type="button" id="exportCsvBtn" class="btn-excel">📊 선택 월 정산 내역 엑셀(CSV) 다운로드</button>
   </div>
 </div>
-
-<!-- 하단 고정 바 -->
-<div class="sticky-bottom-bar">
-  <div class="sticky-inner">
-    <div class="sticky-price-box">
-      <span class="sticky-price-label">예상 총 운임</span>
-      <span class="sticky-price-val" id="stickyTotalPrice">14,400원</span>
-    </div>
-    <div class="sticky-btns">
-      <a href="https://kakao.com" target="_blank" id="kakaoLink" class="btn-kakao-chat">💬 카톡문의</a>
-      <button type="button" class="btn-sticky-sms" id="stickySmsBtn">📩 예약신청</button>
-    </div>
-  </div>
-</div>
-
 <script>
-<script>
-  const SHOP_NAME = "에이원스 광주 펫무브 펫택시"; 
-  const DRIVER_PHONE = "010-8415-8563";    
-  const KAKAO_CHAT_URL = "https://kakao.com";
-  const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbyiH-GhqOhBlFZBKOevQ85UoQ-lYuUk0lhtIeJtTnux4r39NHpgRbo-O57ue9QqiVdxzQ/exec"; // 👈 이 줄을 추가해 주세요
+  const SHOP_NAME = "에이원스 광주 펫무브 펫택시";
+  const GOOGLE_SHEET_URL = "여기에_발급받은_구글_웹앱_URL_붙여넣기";
+  const STORAGE_KEY = "aones_petmove_ledger_v1";
+  let selectedMin = "10";
 
+  const now = new Date();
+  const currentMonthStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  const monthPicker = document.getElementById('monthPicker');
+  monthPicker.value = currentMonthStr;
 
-  const BASE_KM = 3;
-  const BASE_PRICE = 12000;
-  const EXTRA_PER_KM = 1200;
-
-  document.getElementById('shopTitle').innerText = SHOP_NAME;
-  const phoneEl = document.getElementById('phoneDisplay');
-  phoneEl.innerText = DRIVER_PHONE;
-  phoneEl.href = "tel:" + DRIVER_PHONE.replace(/[^0-9]/g, '');
-  document.getElementById('kakaoLink').href = KAKAO_CHAT_URL;
-
-  const kmInput = document.getElementById('kmInput');
-  const kmSlider = document.getElementById('kmSlider');
-  const opt1 = document.getElementById('opt1');
-  const opt2 = document.getElementById('opt2');
-  const optNight = document.getElementById('optNight');
-  const kmChips = document.querySelectorAll('.km-chip');
-
-  function calculateFare() {
-    let km = parseFloat(kmInput.value);
-    if (isNaN(km) || km < 1) km = 1;
-
-    let distancePrice = BASE_PRICE;
-    let detailParts = [`기본 ${BASE_KM}km(${BASE_PRICE.toLocaleString()}원)`];
-
-    if (km > BASE_KM) {
-      const extraKm = parseFloat((km - BASE_KM).toFixed(1));
-      const extraCost = Math.round(extraKm * EXTRA_PER_KM);
-      distancePrice += extraCost;
-      detailParts.push(`추가 ${extraKm}km(${extraCost.toLocaleString()}원)`);
+  document.getElementById('fetchOrdersBtn').addEventListener('click', async function() {
+    if (!GOOGLE_SHEET_URL || !GOOGLE_SHEET_URL.startsWith("https://")) {
+      alert("코드 상단의 GOOGLE_SHEET_URL에 구글 웹 앱 주소를 먼저 입력해 주세요!");
+      return;
     }
 
-    let optionCost = 0;
-    if (opt1.classList.contains('active')) {
-      optionCost += 3000;
-      detailParts.push("미동승(+3,000원)");
-    }
-    if (opt2.classList.contains('active')) {
-      optionCost += 3000;
-      detailParts.push("대형/다둥이(+3,000원)");
-    }
+    const btn = this;
+    const listBox = document.getElementById('orderListBox');
+    btn.innerText = "⏳ 오더 불러오는 중...";
+    btn.disabled = true;
 
-    let subTotal = distancePrice + optionCost;
+    try {
+      const response = await fetch(GOOGLE_SHEET_URL);
+      const orders = await response.json();
+      listBox.innerHTML = "";
 
-    if (optNight.classList.contains('active')) {
-      const nightFee = Math.round(subTotal * 0.3);
-      subTotal += nightFee;
-      detailParts.push(`야간할증 30%(+${nightFee.toLocaleString()}원)`);
-    }
-
-    const formattedTotal = subTotal.toLocaleString() + "원";
-    document.getElementById('calcDetail').innerText = detailParts.join(" + ");
-    document.getElementById('totalPrice').innerText = formattedTotal;
-    document.getElementById('stickyTotalPrice').innerText = formattedTotal;
-  }
-
-  kmInput.addEventListener('input', function() {
-    kmSlider.value = Math.min(100, Math.max(1, this.value || 1));
-    kmChips.forEach(c => c.classList.remove('active'));
-    calculateFare();
-  });
-
-  kmSlider.addEventListener('input', function() {
-    kmInput.value = this.value;
-    kmChips.forEach(c => c.classList.remove('active'));
-    calculateFare();
-  });
-
-  kmChips.forEach(chip => {
-    chip.addEventListener('click', function() {
-      const selectedKm = parseFloat(this.getAttribute('data-km'));
-      const routeText = this.getAttribute('data-route') || "";
-
-      kmChips.forEach(c => c.classList.remove('active'));
-      this.classList.add('active');
-
-      kmInput.value = selectedKm;
-      kmSlider.value = Math.min(100, selectedKm);
-
-      if (routeText.includes('→')) {
-        const parts = routeText.split('→');
-        document.getElementById('startAddr').value = parts[0].trim();
-        document.getElementById('endAddr').value = parts[1].trim();
-      } else if (routeText.includes('↔')) {
-        const parts = routeText.split('↔');
-        document.getElementById('startAddr').value = parts[0].trim();
-        document.getElementById('endAddr').value = parts[1].trim();
+      if (!orders || orders.length === 0) {
+        listBox.innerHTML = `<div style="text-align:center; color:#9ca3af; font-size:12px; padding:10px;">접수된 예약 오더가 없습니다.</div>`;
       } else {
-        document.getElementById('startAddr').value = routeText;
-        document.getElementById('endAddr').value = "";
+        orders.forEach(order => {
+          const item = document.createElement('div');
+          item.className = 'order-item';
+          item.innerHTML = `
+            <div class="order-top">
+              <span>🕒 ${order.time}</span>
+              <span class="order-price">${order.price}</span>
+            </div>
+            <div class="order-route">${order.start} → ${order.end}</div>
+            <div class="order-sub">📞 ${order.phone} | 🐶 ${order.pet}</div>
+          `;
+          item.addEventListener('click', () => {
+            if (order.phone && order.phone !== "미입력") document.getElementById('custPhone').value = order.phone;
+            if (order.start && order.start !== "미입력") document.getElementById('startDest').value = order.start;
+            if (order.end && order.end !== "미입력") document.getElementById('endDest').value = order.end;
+            if (order.price) {
+              const numPrice = String(order.price).replace(/[^0-9]/g, '');
+              if (numPrice) document.getElementById('fareInput').value = numPrice;
+            }
+            alert(`오더 정보가 입력칸에 자동으로 채워졌습니다!\n(${order.start} → ${order.end})`);
+          });
+          listBox.appendChild(item);
+        });
       }
-
-      calculateFare();
-    });
+    } catch (error) {
+      alert("오더를 불러오지 못했습니다. 구글 웹 앱 배포 권한('모든 사용자')을 확인해 주세요.");
+    } finally {
+      btn.innerText = "🔄 최근 접수 오더 불러오기";
+      btn.disabled = false;
+    }
   });
 
-  [opt1, opt2, optNight].forEach(opt => {
-    opt.addEventListener('click', function() {
-      this.classList.toggle('active');
-      calculateFare();
-    });
-  });
+  function parseReservationSms() {
+    const rawText = document.getElementById('rawSmsInput').value;
+    if (!rawText.trim()) return;
 
-  function getMessageText() {
-    const km = kmInput.value || 5;
-    const price = document.getElementById('totalPrice').innerText;
-    const detail = document.getElementById('calcDetail').innerText;
-    const start = document.getElementById('startAddr').value.trim() || "미입력";
-    const end = document.getElementById('endAddr').value.trim() || "미입력";
-    const pet = document.getElementById('petInfo').value.trim() || "미입력";
-    const phone = document.getElementById('custPhone').value.trim() || "미입력";
+    const phoneMatch = rawText.match(/01[016789][-\s]?\d{3,4}[-\s]?\d{4}/);
+    if (phoneMatch) document.getElementById('custPhone').value = phoneMatch[0].trim();
 
-    return `[${SHOP_NAME} 예약신청]\n` +
-           `• 출발지: ${start}\n` +
-           `• 도착지: ${end}\n` +
-           `• 예상거리: 약 ${km}km\n` +
-           `• 견종/일시: ${pet}\n` +
-           `• 연락처: ${phone}\n` +
-           `• 예상운임: ${price}\n` +
-           `  (${detail})`;
+    const startMatch = rawText.match(/출발지\s*[:：]\s*(.+)/);
+    if (startMatch && startMatch[1].trim() !== "미입력") document.getElementById('startDest').value = startMatch[1].trim();
+
+    const endMatch = rawText.match(/도착지\s*[:：]\s*(.+)/);
+    if (endMatch && endMatch[1].trim() !== "미입력") document.getElementById('endDest').value = endMatch[1].trim();
+
+    const priceMatch = rawText.match(/예상운임\s*[:：]\s*([0-9,]+)원/);
+    if (priceMatch) document.getElementById('fareInput').value = priceMatch[1].replace(/,/g, '');
   }
 
-  document.getElementById('smsBtn').addEventListener('click', function() {
-    const start = document.getElementById('startAddr').value.trim() || "미입력";
-    const end = document.getElementById('endAddr').value.trim() || "미입력";
-    const km = kmInput.value || 5;
-    const pet = document.getElementById('petInfo').value.trim() || "미입력";
-    const phone = document.getElementById('custPhone').value.trim() || "미입력";
-    const price = document.getElementById('totalPrice').innerText;
+  document.getElementById('rawSmsInput').addEventListener('input', parseReservationSms);
+  document.getElementById('parseBtn').addEventListener('click', parseReservationSms);
 
-    if (GOOGLE_SHEET_URL && GOOGLE_SHEET_URL.startsWith("https://")) {
-      fetch(GOOGLE_SHEET_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ start, end, km, pet, phone, price })
-      }).catch(err => console.error(err));
+  document.getElementById('clearAllBtn').addEventListener('click', function() {
+    document.getElementById('rawSmsInput').value = "";
+    document.getElementById('custPhone').value = "";
+    document.getElementById('startDest').value = "";
+    document.getElementById('endDest').value = "";
+    document.getElementById('fareInput').value = "";
+  });
+
+  function launchTmap(inputId, labelName) {
+    const address = document.getElementById(inputId).value.trim();
+    if (!address) {
+      alert(`길안내를 시작할 [${labelName}] 주소를 먼저 입력해 주세요!`);
+      document.getElementById(inputId).focus();
+      return;
     }
 
-    const msg = encodeURIComponent(getMessageText());
-    const cleanPhone = DRIVER_PHONE.replace(/[^0-9]/g, '');
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    const separator = isIOS ? '&' : '?';
-    window.location.href = `sms:${cleanPhone}${separator}body=${msg}`;
-  });
+    const encoded = encodeURIComponent(address);
+    const naverSearchUrl = "https://naver.com" + encoded;
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-  document.getElementById('stickySmsBtn').addEventListener('click', function() {
-    document.getElementById('smsBtn').click();
-  });
-
-  document.getElementById('copyBtn').addEventListener('click', function() {
-    const text = getMessageText();
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => {
-        alert("견적 및 예약 내용이 복사되었습니다!\n카카오톡 채팅창에 붙여넣기 해주세요.");
-      }).catch(() => {
-        fallbackCopy(text);
-      });
+    if (isMobile) {
+      window.location.href = `tmap://search?name=${encoded}`;
+      setTimeout(function() {
+        if (!document.hidden) {
+          window.open(naverSearchUrl, '_blank');
+        }
+      }, 1500);
     } else {
-      fallbackCopy(text);
+      window.open(naverSearchUrl, '_blank');
     }
-  });
-
-  function fallbackCopy(text) {
-    const temp = document.createElement("textarea");
-    temp.value = text;
-    document.body.appendChild(temp);
-    temp.select();
-    document.execCommand("copy");
-    document.body.removeChild(temp);
-    alert("견적 및 예약 내용이 복사되었습니다!\n카카오톡 채팅창에 붙여넣기 해주세요.");
   }
 
-  calculateFare();
-   // 기사님 전용 운행 알림 로직
-  let selectedEta = "10";
+  document.getElementById('tmapStartBtn').addEventListener('click', () => launchTmap('startDest', '출발지'));
+  document.getElementById('tmapEndBtn').addEventListener('click', () => launchTmap('endDest', '목적지'));
   const etaBtns = document.querySelectorAll('.eta-btn');
-
   etaBtns.forEach(btn => {
     btn.addEventListener('click', function() {
       etaBtns.forEach(b => b.classList.remove('active'));
       this.classList.add('active');
-      selectedEta = this.getAttribute('data-min');
+      selectedMin = this.getAttribute('data-min');
     });
   });
 
-  function sendDriverSms(type) {
-    const custPhoneInput = document.getElementById('driverCustPhone').value.trim() || document.getElementById('custPhone').value.trim();
-    const destInput = document.getElementById('driverDest').value.trim() || document.getElementById('startAddr').value.trim() || "고객님 계신 곳";
+  function sendSms(type) {
+    const phone = document.getElementById('custPhone').value.trim();
+    const startPlace = document.getElementById('startDest').value.trim();
+    const endPlace = document.getElementById('endDest').value.trim();
 
-    if (!custPhoneInput) {
-      alert("문자를 받으실 고객님 연락처를 먼저 입력해 주세요!");
-      document.getElementById('driverCustPhone').focus();
+    if (!phone) {
+      alert("고객님 휴대폰 번호를 먼저 입력해 주세요!");
+      document.getElementById('custPhone').focus();
       return;
     }
 
-    let message = "";
+    const startStr = startPlace ? `[${startPlace}]` : "고객님 계신 곳";
+    const endStr = endPlace ? `[${endPlace}]` : "목적지";
+    let msg = "";
+
     if (type === 'start') {
-      message = `[${SHOP_NAME}]\n안녕하세요! 펫택시 기사입니다.\n현재 [${destInput}] 방향으로 출발했습니다.\n약 ${selectedEta}분 후 도착 예정입니다. 안전하게 모시겠습니다 🐾`;
+      msg = `[${SHOP_NAME}]\n안녕하세요! 펫택시 기사입니다.\n현재 픽업지인 ${startStr} 방향으로 출발했습니다.\n약 ${selectedMin}분 후 도착 예정입니다. 안전하게 모시겠습니다 🐾`;
+    } else if (type === 'near') {
+      msg = `[${SHOP_NAME}]\n잠시 후 약 ${selectedMin}분 이내로 ${startStr}에 도착합니다! 🚗\n아이와 함께 편안히 나와주시면 감사하겠습니다 🐾`;
     } else if (type === 'board') {
-      const endDest = document.getElementById('driverDest').value.trim() || document.getElementById('endAddr').value.trim() || "목적지";
-      message = `[${SHOP_NAME}]\n우리 아이가 전용 안전시트에 편안하게 탑승했습니다! 🐶\n[${endDest}]까지 약 ${selectedEta}분 소요 예정이며, 안전하게 이동하겠습니다.`;
-    } else if (type === 'arrive') {
-      message = `[${SHOP_NAME}]\n목적지에 안전하게 도착하여 인계를 완료했습니다! 🏁\n오늘도 에이원스 펫무브를 이용해 주셔서 진심으로 감사합니다 🐾`;
+      msg = `[${SHOP_NAME}]\n우리 아이가 전용 안전시트에 편안하게 탑승했습니다! 🐶\n목적지인 ${endStr}까지 약 ${selectedMin}분 소요 예정이며, 안전하게 이동하겠습니다.`;
+    } else if (type === 'done') {
+      msg = `[${SHOP_NAME}]\n목적지(${endStr})에 안전하게 도착하여 인계를 완료했습니다! 🏁\n오늘도 에이원스 펫무브를 이용해 주셔서 진심으로 감사합니다 🐾`;
     }
 
-    const cleanPhone = custPhoneInput.replace(/[^0-9]/g, '');
+    const cleanPhone = phone.replace(/[^0-9]/g, '');
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
     const separator = isIOS ? '&' : '?';
-    window.location.href = `sms:${cleanPhone}${separator}body=${encodeURIComponent(message)}`;
+    window.location.href = `sms:${cleanPhone}${separator}body=${encodeURIComponent(msg)}`;
   }
 
-  document.getElementById('sendStartBtn').addEventListener('click', () => sendDriverSms('start'));
-  document.getElementById('sendBoardBtn').addEventListener('click', () => sendDriverSms('board'));
-  document.getElementById('sendArriveBtn').addEventListener('click', () => sendDriverSms('arrive'));
+  document.getElementById('btnStart').addEventListener('click', () => sendSms('start'));
+  document.getElementById('btnNear').addEventListener('click', () => sendSms('near'));
+  document.getElementById('btnBoard').addEventListener('click', () => sendSms('board'));
+  document.getElementById('btnDone').addEventListener('click', () => sendSms('done'));
 
+  function getLedgerData() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function renderLedger() {
+    const selectedMonth = monthPicker.value;
+    const allData = getLedgerData();
+    const filtered = allData.filter(item => item.date.startsWith(selectedMonth));
+
+    let totalAmount = 0;
+    const listEl = document.getElementById('ledgerList');
+    listEl.innerHTML = "";
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div style="text-align:center; color:#6b7280; font-size:12px; padding:16px 0;">해당 월에 기록된 운행 매출이 없습니다.</div>`;
+    } else {
+      filtered.slice().reverse().forEach(item => {
+        totalAmount += item.fare;
+        const row = document.createElement('div');
+        row.className = 'ledger-item';
+        row.innerHTML = `
+          <div class="ledger-info">
+            <strong>${item.route}</strong>
+            <span>${item.date}</span>
+          </div>
+          <div class="ledger-right">
+            <span class="ledger-price">${item.fare.toLocaleString()}원</span>
+            <button type="button" class="del-btn" onclick="deleteRecord(${item.id})">삭제</button>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    document.getElementById('totalCount').innerText = `${filtered.length}건`;
+    document.getElementById('totalSales').innerText = `${totalAmount.toLocaleString()}원`;
+  }
+
+  document.getElementById('saveLedgerBtn').addEventListener('click', function() {
+    const fareVal = parseInt(document.getElementById('fareInput').value, 10);
+    if (isNaN(fareVal) || fareVal <= 0) {
+      alert("정산할 운행 금액(숫자)을 입력해 주세요!");
+      document.getElementById('fareInput').focus();
+      return;
+    }
+
+    const start = document.getElementById('startDest').value.trim() || "출발지";
+    const end = document.getElementById('endDest').value.trim() || "목적지";
+    const d = new Date();
+    const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+
+    const allData = getLedgerData();
+    allData.push({
+      id: Date.now(),
+      date: dateStr,
+      route: `${start} → ${end}`,
+      fare: fareVal
+    });
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(allData));
+    monthPicker.value = dateStr.slice(0, 7);
+    renderLedger();
+    alert(`${fareVal.toLocaleString()}원이 [${monthPicker.value}] 정산 장부에 기록되었습니다!`);
+  });
+
+  window.deleteRecord = function(id) {
+    if (!confirm("이 운행 매출 기록을 삭제할까요?")) return;
+    const updated = getLedgerData().filter(item => item.id !== id);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+    renderLedger();
+  };
+
+  monthPicker.addEventListener('change', renderLedger);
+
+  document.getElementById('exportCsvBtn').addEventListener('click', function() {
+    const selectedMonth = monthPicker.value;
+    const filtered = getLedgerData().filter(item => item.date.startsWith(selectedMonth));
+    if (filtered.length === 0) {
+      alert("다운로드할 해당 월의 정산 내역이 없습니다.");
+      return;
+    }
+
+    let csvContent = "\uFEFF운행일시,이동구간,운임(원)\n";
+    filtered.forEach(item => {
+      csvContent += `"${item.date}","${item.route}",${item.fare}\n`;
+    });
+
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `에이원스_펫무브_정산내역_${selectedMonth}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  renderLedger();
 </script>
 
 </body>
