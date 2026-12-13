@@ -481,8 +481,99 @@
     .total-price { font-size: 30px; }
     .submit-btn { font-size: 14px; padding: 15px; }
     .sticky-price-val { font-size: 18px; }
-    .btn-kakao-chat, .btn-sticky-sms { padding: 11px 12px; font-size: 12px; }
+    .btn-kakao-chat, .btn-sticky-sms { padding: 11px 12px; font-size: 12px;
   }
+  /* 기사님 전용 운행 알림 패널 */
+  .driver-panel {
+    margin-top: 24px;
+    background: #1f2937;
+    color: #f9fafb;
+    border-radius: 22px;
+    padding: 18px 16px;
+    box-shadow: 0 10px 25px rgba(31, 41, 55, 0.2);
+  }
+
+  .driver-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #5eead4;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .driver-title span {
+    font-size: 10.5px;
+    background: rgba(94, 234, 212, 0.15);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+
+  .driver-input {
+    width: 100%;
+    background: #374151;
+    border: 1px solid #4b5563;
+    border-radius: 12px;
+    padding: 11px 13px;
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 8px;
+    outline: none;
+  }
+
+  .driver-input::placeholder {
+    color: #9ca3af;
+    font-size: 13px;
+  }
+
+  .eta-chips {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .eta-btn {
+    flex: 1;
+    min-width: 52px;
+    background: #374151;
+    border: 1px solid #4b5563;
+    color: #e5e7eb;
+    padding: 8px 4px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .eta-btn.active {
+    background: #14b8a6;
+    border-color: #14b8a6;
+    color: #ffffff;
+  }
+
+  .driver-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .d-btn {
+    padding: 12px 8px;
+    border: none;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .d-btn-start { background: #fb923c; color: #ffffff; }
+  .d-btn-board { background: #38bdf8; color: #0f172a; }
+  .d-btn-arrive { background: #34d399; color: #064e3b; grid-column: span 2; }
+   
 </style>
 </head>
 <body>
@@ -617,6 +708,31 @@
       <input type="text" id="endAddr" class="text-input" placeholder="도착지 (예: 첨단 OO동물병원)">
       <input type="text" id="petInfo" class="text-input" placeholder="견종·무게 / 희망일시 (예: 푸들 4kg / 내일 오전 10시)">
       <input type="tel" id="custPhone" class="text-input" placeholder="고객님 연락처 (예: 010-1234-5678)">
+    </div>
+  </div>
+  <!-- 기사님 전용 원클릭 운행 안내 패널 -->
+  <div class="driver-panel">
+    <div class="driver-title">
+      <strong>🚕 기사님 전용 · 운행 상황 알림 발송</strong>
+      <span>원클릭 문자</span>
+    </div>
+
+    <input type="tel" id="driverCustPhone" class="driver-input" placeholder="고객 연락처 입력 (예: 010-1234-5678)">
+    <input type="text" id="driverDest" class="driver-input" placeholder="출발지 또는 목적지 (예: 수완 OO아파트)">
+
+    <div style="font-size: 11.5px; color: #d1d5db; margin-bottom: 6px; font-weight: 700;">⏱️ 도착 예정 시간 선택</div>
+    <div class="eta-chips">
+      <button type="button" class="eta-btn" data-min="5">5분 전</button>
+      <button type="button" class="eta-btn active" data-min="10">10분 전</button>
+      <button type="button" class="eta-btn" data-min="15">15분 전</button>
+      <button type="button" class="eta-btn" data-min="20">20분 전</button>
+      <button type="button" class="eta-btn" data-min="30">30분 전</button>
+    </div>
+
+    <div class="driver-actions">
+      <button type="button" class="d-btn d-btn-start" id="sendStartBtn">🚗 픽업 출발 안내</button>
+      <button type="button" class="d-btn d-btn-board" id="sendBoardBtn">🐶 아이 탑승 완료</button>
+      <button type="button" class="d-btn d-btn-arrive" id="sendArriveBtn">🏁 목적지 도착 및 인계 완료</button>
     </div>
   </div>
 
@@ -807,6 +923,48 @@
   }
 
   calculateFare();
+   // 기사님 전용 운행 알림 로직
+  let selectedEta = "10";
+  const etaBtns = document.querySelectorAll('.eta-btn');
+
+  etaBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+      etaBtns.forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      selectedEta = this.getAttribute('data-min');
+    });
+  });
+
+  function sendDriverSms(type) {
+    const custPhoneInput = document.getElementById('driverCustPhone').value.trim() || document.getElementById('custPhone').value.trim();
+    const destInput = document.getElementById('driverDest').value.trim() || document.getElementById('startAddr').value.trim() || "고객님 계신 곳";
+
+    if (!custPhoneInput) {
+      alert("문자를 받으실 고객님 연락처를 먼저 입력해 주세요!");
+      document.getElementById('driverCustPhone').focus();
+      return;
+    }
+
+    let message = "";
+    if (type === 'start') {
+      message = `[${SHOP_NAME}]\n안녕하세요! 펫택시 기사입니다.\n현재 [${destInput}] 방향으로 출발했습니다.\n약 ${selectedEta}분 후 도착 예정입니다. 안전하게 모시겠습니다 🐾`;
+    } else if (type === 'board') {
+      const endDest = document.getElementById('driverDest').value.trim() || document.getElementById('endAddr').value.trim() || "목적지";
+      message = `[${SHOP_NAME}]\n우리 아이가 전용 안전시트에 편안하게 탑승했습니다! 🐶\n[${endDest}]까지 약 ${selectedEta}분 소요 예정이며, 안전하게 이동하겠습니다.`;
+    } else if (type === 'arrive') {
+      message = `[${SHOP_NAME}]\n목적지에 안전하게 도착하여 인계를 완료했습니다! 🏁\n오늘도 에이원스 펫무브를 이용해 주셔서 진심으로 감사합니다 🐾`;
+    }
+
+    const cleanPhone = custPhoneInput.replace(/[^0-9]/g, '');
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    const separator = isIOS ? '&' : '?';
+    window.location.href = `sms:${cleanPhone}${separator}body=${encodeURIComponent(message)}`;
+  }
+
+  document.getElementById('sendStartBtn').addEventListener('click', () => sendDriverSms('start'));
+  document.getElementById('sendBoardBtn').addEventListener('click', () => sendDriverSms('board'));
+  document.getElementById('sendArriveBtn').addEventListener('click', () => sendDriverSms('arrive'));
+
 </script>
 
 </body>
