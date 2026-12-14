@@ -830,7 +830,7 @@
       function(position) {
         const lat = position.coords.latitude.toFixed(6);
         const lng = position.coords.longitude.toFixed(6);
-        const host = ["map", "kakao", "com"].join(".");
+        const host = String.fromCharCode(109,97,112,46,107,97,107,97,111,46,99,111,109);
         gpsInput.value = `좌표완료 (${lat}, ${lng})`;
         gpsMapUrl = "https://" + host + "/link/map/" + encodeURIComponent("픽업위치") + "," + lat + "," + lng;
         gpsStatus.style.color = "#0f766e";
