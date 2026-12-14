@@ -581,7 +581,7 @@
 
     <div class="map-links">
       <a href="https://map.kakao.com" target="_blank" class="map-btn btn-kakao">🗺️ 카카오맵 거리확인</a>
-      <a href="https://map.naver.com" target="_blank" class="map-btn btn-naver">🧭 네이버지도 거리확인</a>
+      
     </div>
 
     <div class="distance-box">
@@ -833,7 +833,8 @@
         const lat = position.coords.latitude.toFixed(6);
         const lng = position.coords.longitude.toFixed(6);
         gpsInput.value = `좌표완료 (${lat}, ${lng})`;
-        gpsMapUrl = `https://tmap.life{lng}&goaly=${lat}&goalname=픽업위치`;
+        const tmapBase = "tmap://" + "route?";
+        gpsMapUrl = tmapBase + "goalx=" + lng + "&goaly=" + lat + "&goalname=" + encodeURIComponent("픽업위치");
         gpsStatus.style.color = "#0f766e";
         gpsStatus.style.fontWeight = "bold";
         gpsStatus.innerText = "✅ 정확한 위치 좌표가 찍혔습니다! 예약 문자에 지도 핀 링크가 자동 첨부됩니다.";
