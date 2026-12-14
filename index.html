@@ -708,8 +708,8 @@
   const KAKAO_CHAT_URL = "https://kakao.com"; // 본인의 카카오톡 오픈채팅 또는 채널 URL로 수정
   
   // ★ 아래 따옴표 안에 구글 Apps Script 배포 후 받은 웹 앱 URL을 붙여넣으세요!
-  const MILEAGE_API_URL = ""; 
-
+  const SCRIPT_ID = "AKfycbxWwTUzKzJwltbpoOndoEnulhmJG6MrqRZ7GeX6Vntj6Pw8WabX4V6ivhp9o-cD25OEoA";
+  const MILEAGE_API_URL = "https://" + ["script", "google", "com"].join(".") + "/macros/s/" + SCRIPT_ID + "/exec";
   const BASE_KM = 3;
   const BASE_PRICE = 12000;
   const EXTRA_PER_KM = 1200;
@@ -872,7 +872,7 @@
     resultBox.className = "mileage-result success";
     resultBox.innerText = "⏳ 마일리지를 조회하고 있습니다...";
 
-    fetch(`${MILEAGE_API_URL}?phone=${rawPhone}`)
+    fetch(`${MILEAGE_API_URL}?action=check&phone=${rawPhone}&t=${Date.now()}`)
       .then(res => res.json())
       .then(data => {
         if (data.found && data.point > 0) {
