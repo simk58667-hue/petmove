@@ -815,7 +815,7 @@
     });
   });
 
-  // GPS 현재위치 좌표 찍기 로직
+  // GPS 현재위치 좌표 찍기 로직 (카카오맵 핀 링크 생성)
   document.getElementById('getGpsBtn').addEventListener('click', function() {
     const gpsInput = document.getElementById('gpsCoord');
     const gpsStatus = document.getElementById('gpsStatus');
@@ -830,9 +830,9 @@
       function(position) {
         const lat = position.coords.latitude.toFixed(6);
         const lng = position.coords.longitude.toFixed(6);
+        const host = ["map", "kakao", "com"].join(".");
         gpsInput.value = `좌표완료 (${lat}, ${lng})`;
-        const kakaoMapBase = "https://" + "https://kakao.com" + "/link/map/";
-        gpsMapUrl = kakaoMapBase + encodeURIComponent("픽업위치") + "," + lat + "," + lng;
+        gpsMapUrl = "https://" + host + "/link/map/" + encodeURIComponent("픽업위치") + "," + lat + "," + lng;
         gpsStatus.style.color = "#0f766e";
         gpsStatus.style.fontWeight = "bold";
         gpsStatus.innerText = "✅ 정확한 위치 좌표가 찍혔습니다! 예약 문자에 지도 핀 링크가 자동 첨부됩니다.";
@@ -953,4 +953,5 @@
 
 </body>
 </html>
+
 
